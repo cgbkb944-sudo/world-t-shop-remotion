@@ -1,0 +1,21 @@
+{
+  "name": "world-tg-shop-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts --host 0.0.0.0 --port 3000",
+    "render": "remotion render src/index.ts WORLD-TG-SHOP out/WORLD_TG_SHOP.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "latest",
+    "@remotion/google-fonts": "latest",
+    "remotion": "latest",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "@types/node": "22.15.30",
+    "typescript": "5.8.3"
+  }
+}
