@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Composition, interpolate, staticFile, useCurrentFr
 
 const W = 1920;
 const H = 1080;
-const DURATION = 18000;
+const DURATION = 18000; // exact ten-minute runtime at 30 fps
 const FPS = 30;
 const chapters = [
   { title: "СТРАСБУРГ, 1518 ГОД", sub: "ЛЕТО, КОТОРОЕ НЕ ЗАКАНЧИВАЛОСЬ", tone: "#b88a59" },
