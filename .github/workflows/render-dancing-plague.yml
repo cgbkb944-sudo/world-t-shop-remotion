@@ -1,0 +1,46 @@
+name: Render Dancing Plague film
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - dancing-plague-film
+    paths:
+      - "src/**"
+      - "public/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/render-dancing-plague.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install system audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+      - name: Install dependencies
+        run: npm install
+      - name: Generate Russian narration and original ambient score
+        run: bash scripts/create-audio.sh
+      - name: Render 10-minute film
+        run: npm run render:dancing-plague
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: DANCING-PLAGUE-FILM-MP4
+          path: out/DANCING_PLAGUE.mp4
+          if-no-files-found: error
+          retention-days: 14
